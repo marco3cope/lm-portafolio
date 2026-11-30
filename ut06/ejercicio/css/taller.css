@@ -1,0 +1,190 @@
+/* =====================================================================
+   taller.css · Hoja de estilos de la página del taller (ejercicio UT 6)
+   Página de la práctica 02 (ut02/taller.html), ahora sin ningún estilo en línea.
+   Especificidad anotada como (a, b, c) = (id, clases/atributos/pseudoclases, etiquetas)
+
+   Contrastes medidos (WebAIM Contrast Checker), todos AA para texto normal (4,5:1):
+   texto #222222 / blanco ......... 15,91:1
+   verde #152A1D / blanco ......... 15,21:1
+   crema #F4EAD8 / verde #152A1D .. 12,75:1
+   naranja #E6945A / verde ........ 6,34:1  (menú y detalles sobre fondo verde)
+   naranja oscuro #A0521F / blanco  5,64:1  (precios)
+   gris #595959 / blanco .......... 7,00:1  (texto secundario)
+   ===================================================================== */
+
+:root {
+  --verde: #152A1D;
+  --naranja: #E6945A;
+  --naranja-oscuro: #A0521F;
+  --crema: #F4EAD8;
+  --texto: #222222;
+  --gris: #595959;
+}
+
+/* ---------- Modelo de caja ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Selector de etiqueta ---------- */
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  color: var(--verde);
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin: 0.5rem 0;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin: 2rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Cabecera ---------- */
+header {
+  padding: 1.5rem;
+  background-color: var(--verde);
+  color: var(--crema);
+}
+
+/* Combinador hijo: solo el h1 hijo directo de header (0,0,2) */
+header > h1 {
+  color: var(--crema);
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Combinador hijo: los li del menú, en línea (0,0,3) */
+nav > ul > li {
+  display: inline-block;
+  margin-right: 1rem;
+}
+
+nav a {
+  color: var(--naranja);
+  font-weight: 600;
+}
+
+/* Pseudoclases: al pasar el ratón y foco con teclado (0,1,2) */
+nav a:hover,
+nav a:focus-visible {
+  color: var(--crema);
+}
+
+/* ---------- Contenido centrado con ancho máximo ---------- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+}
+
+/* ---------- Selector de id ---------- */
+/* Cada sección del main, como una tarjeta con borde suave */
+main > section {
+  margin-bottom: 1.5rem;
+  padding: 0.5rem 1.5rem 1rem;
+  border: 1px solid #D8CDB9;
+  border-radius: 8px;
+}
+
+/* Id: la sección de servicios con fondo crema (1,0,0) */
+#servicios {
+  background-color: var(--crema);
+}
+
+/* ---------- Selector de clase y demostración de especificidad ---------- */
+/* .precio tiene (0,1,0) */
+.precio {
+  color: var(--gris);
+  font-weight: 700;
+}
+
+/* #servicios .precio tiene (1,1,0): gana a la regla anterior aunque esté
+   antes o después, porque tiene un id. Los precios salen en naranja oscuro
+   (5,64:1 sobre blanco y 4,73:1 sobre crema), no en gris. */
+#servicios .precio {
+  color: var(--naranja-oscuro);
+}
+
+/* ---------- Selector de atributo ---------- */
+/* Enlaces de teléfono y correo, con un símbolo delante (0,1,1) */
+a[href^="tel:"]::before {
+  content: "☎ ";
+}
+
+a[href^="mailto:"]::before {
+  content: "✉ ";
+}
+
+/* Enlaces que abren pestaña nueva: flecha detrás (0,1,1) */
+a[target="_blank"]::after {
+  content: " ↗";
+}
+
+/* ---------- Pseudoclase estructural ---------- */
+/* Pasos de la revisión: filas impares con fondo crema (1,1,1) */
+#revision li:nth-child(odd) {
+  background-color: var(--crema);
+}
+
+#revision li {
+  padding: 0.25rem 0.5rem;
+}
+
+/* Horario: término en negrita y verde */
+dt {
+  font-weight: 700;
+  color: var(--verde);
+}
+
+dd {
+  margin: 0 0 0.5rem 1rem;
+}
+
+/* Enlaces del contenido en verde (0,0,2) */
+main a {
+  color: var(--verde);
+}
+
+/* ---------- Pie ---------- */
+footer {
+  padding: 1rem;
+  background-color: var(--verde);
+  text-align: center;
+}
+
+footer a {
+  color: var(--crema);
+}
